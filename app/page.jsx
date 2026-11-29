@@ -1,0 +1,54 @@
+import Link from "next/link";
+import { pageMetadata, simuPath, siteName } from "../lib/site";
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Jorge Torrez · Portafolio",
+  description: "Proyectos de Jorge Torrez y lo que aprendió al construirlos. Conoce SIMU, una aplicación para consultar rutas de micros en Santa Cruz, Bolivia.",
+});
+
+export default function Home() {
+  return (
+    <>
+      <section className="hero" aria-labelledby="nombre">
+        <div>
+          <h1 id="nombre">{siteName}</h1>
+          <p className="tagline">Construyo, comparto y enseño.</p>
+          <p className="lead">Comparto los proyectos que desarrollo y enseño lo que aprendo al construirlos.</p>
+          <a className="button" href="#proyectos">
+            Ver proyectos <span aria-hidden="true">↘</span>
+          </a>
+        </div>
+        <div className="hero-mark" aria-hidden="true">
+          <span className="mark">
+            <img src="/monograma-jt.svg" alt="" width="192" height="192" />
+          </span>
+        </div>
+      </section>
+
+      <section className="section" id="proyectos" aria-labelledby="proyectos-titulo">
+        <h2 id="proyectos-titulo">Proyectos</h2>
+        <article className="project-card">
+          <div className="project-copy">
+            <p className="project-name">SIMU</p>
+            <h3>¿Este micro pasa por donde quiero ir?</h3>
+            <p>Una aplicación web para consultar rutas de micros y planificar recorridos en Santa Cruz.</p>
+            <Link className="case-link" href={simuPath}>
+              Conocer SIMU <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <figure className="route-figure">
+            <span className="pin pin-a" aria-hidden="true">A</span>
+            <span className="pin pin-b" aria-hidden="true">B</span>
+            <figcaption>Ilustración de un recorrido</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section className="section about" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+        <h2 id="sobre-mi-titulo">Sobre mí</h2>
+        <p>Me gusta crear aplicaciones a partir de preguntas que surgen en mi día a día. En cada proyecto comparto qué me llevó a construirlo, qué decisiones tomé y cómo se reflejan en el resultado.</p>
+      </section>
+    </>
+  );
+}
