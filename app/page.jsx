@@ -41,9 +41,13 @@ export default function Home() {
             </Link>
           </div>
           <figure className="route-figure">
-            <span className="pin pin-a" aria-hidden="true">A</span>
-            <span className="pin pin-b" aria-hidden="true">B</span>
-            <figcaption>Ilustración de un recorrido</figcaption>
+            <img
+              src="/recursos/imagenes/ilustracion_simu.webp"
+              alt="La mascota de SIMU con un mapa de rutas y un micro de Santa Cruz."
+              width="2048"
+              height="2048"
+              loading="lazy"
+            />
           </figure>
         </article>
       </section>

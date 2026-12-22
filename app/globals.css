@@ -94,46 +94,26 @@ nav a:hover { color: var(--teal); text-decoration: underline; }
   border-radius: 1rem;
   background: var(--white);
 }
-.project-copy { padding: clamp(1.2rem, 4vw, 2.6rem); }
+.project-copy { align-self: center; padding: clamp(1.2rem, 4vw, 2.6rem); }
 .project-name { color: var(--teal); font-weight: 800; }
 .project-copy h3 { margin-top: 0.55rem; font-size: clamp(1.5rem, 3vw, 2.35rem); }
 .project-copy h3 + p { max-width: 42ch; margin-top: 0.75rem; color: var(--muted); }
 .case-link { display: inline-block; margin-top: 1rem; font-weight: 700; }
 .route-figure {
-  position: relative;
   display: grid;
-  min-height: 13rem;
-  place-items: end start;
-  padding: 0.75rem;
-  background-color: var(--mint);
-  background-image:
-    repeating-linear-gradient(90deg, transparent 0 2.25rem, #ffffffab 2.25rem 2.55rem, transparent 2.55rem 3.7rem),
-    repeating-linear-gradient(0deg, transparent 0 2.25rem, #ffffffcc 2.25rem 2.65rem, transparent 2.65rem 3.7rem);
-}
-.route-figure::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: var(--teal);
-  clip-path: polygon(15% 65%, 34% 65%, 34% 44%, 60% 44%, 60% 24%, 83% 24%, 83% 27%, 62% 27%, 62% 47%, 36% 47%, 36% 68%, 15% 68%);
-}
-.pin {
-  position: absolute;
-  display: grid;
-  width: 1.8rem;
-  aspect-ratio: 1;
   place-items: center;
-  transform: translate(-50%, -50%);
-  border: 2px solid var(--white);
-  border-radius: 50%;
-  background: var(--teal);
-  color: var(--white);
-  font-size: 0.8rem;
-  font-weight: 750;
+  background: linear-gradient(120deg, #fff, #e8f6f4);
 }
-.pin-a { left: 15%; top: 67%; }
-.pin-b { left: 83%; top: 25.5%; }
-.route-figure figcaption { z-index: 1; padding: 0.2rem 0.55rem; border-radius: 0.35rem; background: var(--white); font-size: 0.78rem; }
+.route-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(black 95%, transparent);
+}
 .about p { max-width: 58ch; color: var(--muted); }
 .site-footer { padding-block: 1.3rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
 

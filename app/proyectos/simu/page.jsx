@@ -13,21 +13,26 @@ const features = [
   {
     id: "rutas",
     title: "Rutas de micros",
+    icon: "M6 17h12a2 2 0 0 0 2-2V6c0-2-2-3-8-3S4 4 4 6v9a2 2 0 0 0 2 2Zm-2-6h16M7 17l-2 4m12-4 2 4M8 14h.5m7 0h.5",
     description: "Consulta por dónde pasa una línea antes de subir y comprueba si te acerca a tu destino.",
   },
   {
     id: "navegacion",
     title: "Navegación paso a paso",
+    shortTitle: "Transbordos",
+    icon: "M3 10V8a2 2 0 0 1 2-2h15m-3-3 3 3-3 3m4 5v2a2 2 0 0 1-2 2H4m3-3-3 3 3 3",
     description: "Indica el origen y el destino. El mapa muestra los tramos a pie, las líneas de micro y los puntos de transbordo.",
   },
   {
     id: "copiloto",
     title: "Copiloto con IA",
+    icon: "M12 3v3M5 6h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-1-2V8a2 2 0 0 1 2-2Zm4 5v1m6-1v1m-5 3h4",
     description: "Pregunta por un lugar con el nombre que usas habitualmente. SIMU muestra el recorrido directamente en el mapa.",
   },
   {
     id: "recorrido",
     title: "Recorridos 3D",
+    icon: "m12 2 9 5v10l-9 5-9-5V7Zm0 20V12m-9-5 9 5 9-5",
     description: "Anima un trayecto entre dos puntos y descarga el video para mostrar cómo llegar.",
   },
 ];
@@ -49,22 +54,38 @@ export default function Simu() {
 
       <header className={styles.hero}>
         <div className={styles.intro}>
-          <p className={styles.productName}>SIMU</p>
-          <h1>Muévete en micro por Santa Cruz</h1>
-          <p>Consulta por dónde pasan los micros, planifica un viaje y sigue su recorrido en el mapa.</p>
+          <p className={styles.location}>Aplicación web de navegación · Santa Cruz de la Sierra</p>
+          <h1>
+            <span className={styles.productName}>SIMU <span>SCZ</span></span>
+            Sistema Interactivo de Movilidad Urbana
+          </h1>
+          <p className={styles.tagline}>Tu copiloto de micros y rutas en Santa Cruz</p>
+          <ul className={styles.shortcuts}>
+            {features.map(({ id, title, shortTitle, icon }) => (
+              <li key={id}>
+                <a href={`#${id}`}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"
+                    fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={icon} />
+                  </svg>
+                  {shortTitle ?? title}
+                </a>
+              </li>
+            ))}
+          </ul>
           <div className={styles.actions}>
             {appUrl && <a className={styles.primary} href={appUrl}>Abrir SIMU</a>}
             <a className={appUrl ? styles.secondary : styles.primary} href="#guia">Ver guía de uso</a>
           </div>
         </div>
-        <figure className={styles.trip}>
-          <figcaption>Ejemplo de recorrido en SIMU</figcaption>
-          <ol>
-            <li><strong>La Gabriel</strong><span>Sube a la línea 3</span></li>
-            <li><strong>Transbordo</strong><span>Continúa en la línea 82</span></li>
-            <li><strong>Ventura Mall</strong><span>Destino</span></li>
-          </ol>
-        </figure>
+        <img
+          className={styles.illustration}
+          src="/recursos/imagenes/ilustracion_simu.webp"
+          alt="La mascota de SIMU muestra un mapa de rutas junto a un micro cruceño."
+          width="2048"
+          height="2048"
+          fetchPriority="high"
+        />
       </header>
 
       <nav className={styles.contents} aria-label="Contenido de SIMU">
