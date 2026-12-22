@@ -17,10 +17,14 @@ export default function Layout({ children }) {
         <a className="skip-link" href="#contenido">Ir al contenido</a>
         <header className="shell site-header">
           <Link className="signature" href="/">
-            <span className="mark">
-              <img src="/monograma-jt.svg" alt="" width="36" height="36" />
-            </span>
-            {siteName}
+            <img
+              className="signature-avatar"
+              src="/recursos/imagenes/logotipo_simbolo_jltg.png"
+              alt=""
+              width="36"
+              height="36"
+            />
+            JLTG
           </Link>
           <nav aria-label="Navegación principal">
             <Link href="/#proyectos">Proyectos</Link>

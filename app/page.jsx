@@ -19,11 +19,14 @@ export default function Home() {
             Ver proyectos <span aria-hidden="true">↘</span>
           </a>
         </div>
-        <div className="hero-mark" aria-hidden="true">
-          <span className="mark">
-            <img src="/monograma-jt.svg" alt="" width="192" height="192" />
-          </span>
-        </div>
+        <img
+          className="hero-portrait"
+          src="/recursos/imagenes/me-jt.webp"
+          alt={`Retrato de ${siteName}`}
+          width="1024"
+          height="1024"
+          fetchPriority="high"
+        />
       </section>
 
       <section className="section" id="proyectos" aria-labelledby="proyectos-titulo">

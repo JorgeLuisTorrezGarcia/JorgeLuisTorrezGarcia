@@ -41,15 +41,12 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.06; letter-spacing: -0.
   font: 750 1.15rem/1.1 var(--display);
   text-decoration: none;
 }
-.mark {
-  display: grid;
+.signature-avatar {
+  display: block;
   width: 2.25rem;
-  aspect-ratio: 1;
-  place-items: center;
+  height: 2.25rem;
   border-radius: 0.6rem;
-  background: var(--teal);
 }
-.mark img { width: 92%; height: auto; display: block; filter: brightness(0) invert(1); }
 nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.3rem; }
 nav a { padding-block: 0.35rem; color: var(--ink); font-size: 0.9rem; font-weight: 650; text-decoration: none; }
 nav a:hover { color: var(--teal); text-decoration: underline; }
@@ -78,21 +75,13 @@ nav a:hover { color: var(--teal); text-decoration: underline; }
   text-decoration: none;
 }
 .button:hover { background: var(--ink); }
-.hero-mark {
-  display: grid;
-  min-height: clamp(13rem, 23vw, 19rem);
-  place-items: center;
-  padding: 1.4rem;
-  border: 1px solid #2d4054;
+.hero-portrait {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  justify-self: end;
   border-radius: 1.25rem;
-  background: var(--ink) radial-gradient(circle, #ffffff35 1px, transparent 1.5px);
-  background-size: 1.25rem 1.25rem;
-}
-.hero-mark .mark {
-  width: clamp(8rem, 13.5vw, 12rem);
-  border: 1px solid #ffffff3d;
-  border-radius: 25%;
-  box-shadow: 0 0.75rem 2rem #07142570;
 }
 
 .section { padding-block: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
@@ -150,7 +139,7 @@ nav a:hover { color: var(--teal); text-decoration: underline; }
 
 @media (max-width: 47rem) {
   .hero, .project-card { grid-template-columns: 1fr; }
-  .hero-mark { max-width: 29rem; }
+  .hero-portrait { justify-self: start; }
 }
 
 @media (max-width: 24rem) {
