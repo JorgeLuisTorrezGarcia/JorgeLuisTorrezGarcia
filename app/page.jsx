@@ -42,9 +42,8 @@ export default function Home() {
           </div>
           <figure className="route-figure">
             <img
-              className="route-illustration"
               src="/recursos/imagenes/ilustracion_simu.webp"
-              alt="Ilustración de SIMU con un micro y rutas de transporte en un mapa."
+              alt="La mascota de SIMU con un mapa de rutas y un micro de Santa Cruz."
               width="2048"
               height="2048"
               loading="lazy"
