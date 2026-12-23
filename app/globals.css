@@ -94,6 +94,7 @@ nav a:hover { color: var(--teal); text-decoration: underline; }
   border-radius: 1rem;
   background: var(--white);
 }
+.project-card + .project-card { margin-top: 1.5rem; }
 .project-copy { align-self: center; padding: clamp(1.2rem, 4vw, 2.6rem); }
 .project-name { color: var(--teal); font-weight: 800; }
 .project-copy h3 { margin-top: 0.55rem; font-size: clamp(1.5rem, 3vw, 2.35rem); }
@@ -113,6 +114,19 @@ nav a:hover { color: var(--teal); text-decoration: underline; }
   object-position: top;
   mix-blend-mode: multiply;
   mask-image: linear-gradient(black 95%, transparent);
+}
+.bnb-figure {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(125deg, #fff, #fff3d5);
+}
+.bnb-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  mix-blend-mode: multiply;
 }
 .about p { max-width: 58ch; color: var(--muted); }
 .site-footer { padding-block: 1.3rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }

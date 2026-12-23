@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { pageMetadata, simuPath, siteName } from "../lib/site";
+import { bnbPath, pageMetadata, simuPath, siteName } from "../lib/site";
 
 export const metadata = pageMetadata({
   path: "/",
   title: "Jorge Torrez · Portafolio",
-  description: "Proyectos de Jorge Torrez y lo que aprendió al construirlos. Conoce SIMU, una aplicación para consultar rutas de micros en Santa Cruz, Bolivia.",
+  description: "Conoce los proyectos de Jorge Torrez y cómo los construyó, desde SIMU para consultar rutas de micros en Santa Cruz hasta el Buscador de Normativa Boliviana.",
 });
 
 export default function Home() {
@@ -46,6 +46,25 @@ export default function Home() {
               alt="La mascota de SIMU con un mapa de rutas y un micro de Santa Cruz."
               width="2048"
               height="2048"
+              loading="lazy"
+            />
+          </figure>
+        </article>
+        <article className="project-card">
+          <div className="project-copy">
+            <p className="project-name">BNB</p>
+            <h3>Buscador de Normativa Boliviana</h3>
+            <p>Haz una pregunta en español y abre los artículos que respaldan la respuesta para contrastarla con la fuente oficial.</p>
+            <Link className="case-link" href={bnbPath}>
+              Conocer BNB <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <figure className="bnb-figure">
+            <img
+              src="/rag_juridico/fantasma_jurista_normativa_boliviana.webp"
+              alt="La mascota de BNB con una lupa y un libro de leyes."
+              width="1024"
+              height="1024"
               loading="lazy"
             />
           </figure>
