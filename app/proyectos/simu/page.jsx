@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
 import { pageMetadata, simuPath } from "../../../lib/site";
+import Funciones from "./Funciones";
 import styles from "./simu.module.css";
 
 const navigationImages = ["/simu/navegacion.webp", "/simu/navegacion.png"];
@@ -9,31 +10,26 @@ const routeVideo = "/simu/recorrido.mp4";
 const appUrl = process.env.SIMU_APP_URL?.trim();
 const updates = [];
 
-const features = [
+const shortcuts = [
   {
     id: "rutas",
     title: "Rutas de micros",
     icon: "M6 17h12a2 2 0 0 0 2-2V6c0-2-2-3-8-3S4 4 4 6v9a2 2 0 0 0 2 2Zm-2-6h16M7 17l-2 4m12-4 2 4M8 14h.5m7 0h.5",
-    description: "Consulta por dónde pasa una línea antes de subir y comprueba si te acerca a tu destino.",
   },
   {
     id: "navegacion",
-    title: "Navegación paso a paso",
-    shortTitle: "Transbordos",
+    title: "Transbordos",
     icon: "M3 10V8a2 2 0 0 1 2-2h15m-3-3 3 3-3 3m4 5v2a2 2 0 0 1-2 2H4m3-3-3 3 3 3",
-    description: "Indica el origen y el destino. El mapa muestra los tramos a pie, las líneas de micro y los puntos de transbordo.",
   },
   {
     id: "copiloto",
     title: "Copiloto con IA",
     icon: "M12 3v3M5 6h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-1-2V8a2 2 0 0 1 2-2Zm4 5v1m6-1v1m-5 3h4",
-    description: "Pregunta por un lugar con el nombre que usas habitualmente. SIMU muestra el recorrido directamente en el mapa.",
   },
   {
     id: "recorrido",
     title: "Recorridos 3D",
     icon: "m12 2 9 5v10l-9 5-9-5V7Zm0 20V12m-9-5 9 5 9-5",
-    description: "Anima un trayecto entre dos puntos y descarga el video para mostrar cómo llegar.",
   },
 ];
 
@@ -61,14 +57,14 @@ export default function Simu() {
           </h1>
           <p className={styles.tagline}>Tu copiloto de micros y rutas en Santa Cruz</p>
           <ul className={styles.shortcuts}>
-            {features.map(({ id, title, shortTitle, icon }) => (
+            {shortcuts.map(({ id, title, icon }) => (
               <li key={id}>
                 <a href={`#${id}`}>
                   <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"
                     fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                     <path d={icon} />
                   </svg>
-                  {shortTitle ?? title}
+                  {title}
                 </a>
               </li>
             ))}
@@ -96,15 +92,7 @@ export default function Simu() {
       </nav>
 
       <section className={styles.section} id="funciones" aria-labelledby="funciones-titulo">
-        <h2 id="funciones-titulo">Qué puedes hacer con SIMU</h2>
-        <div className={styles.features}>
-          {features.map(({ id, title, description }) => (
-            <div className={styles.feature} key={id} id={id}>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </div>
-          ))}
-        </div>
+        <Funciones />
         {hasRouteVideo && (
           <figure className={styles.media}>
             <video controls preload="none" src={routeVideo} aria-label="Recorrido 3D exportado desde SIMU" />
